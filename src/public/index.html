@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Node.js Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="login">
+    <h1>Welcome to Chat</h1>
+
+    <form id="login-form">
+      <input
+        id="username"
+        placeholder="Enter username"
+        required
+      >
+
+      <button type="submit">Join chat</button>
+    </form>
+  </section>
+
+  <main id="chat" hidden>
+    <aside class="sidebar">
+      <h2>Rooms</h2>
+
+      <p id="current-user"></p>
+
+      <button id="create-room">Create room</button>
+
+      <ul id="rooms"></ul>
+    </aside>
+
+    <section class="chat-content">
+      <header class="chat-header">
+        <h2 id="room-title">General</h2>
+
+        <div>
+          <button id="rename-room">Rename</button>
+          <button id="delete-room">Delete</button>
+        </div>
+      </header>
+
+      <div id="messages"></div>
+
+      <form id="message-form">
+        <input
+          id="message-input"
+          placeholder="Type a message..."
+          autocomplete="off"
+          required
+        >
+
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
