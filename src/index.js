@@ -4,7 +4,6 @@ const express = require('express');
 const cors = require('cors');
 const { WebSocketServer } = require('ws');
 const EventEmitter = require('node:events');
-const { randomUUID } = require('node:crypto');
 const roomRouter = require('./routes/room.route');
 
 require('dotenv').config();
