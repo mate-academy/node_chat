@@ -1,11 +1,11 @@
 'use strict';
 
 const express = require('express');
-const roomController = require('../controllers/room.controller');
+const controllerRoom = require('../controllers/room.controller');
 
 const router = express.Router();
 
-router.get('/', roomController.getRooms);
-router.post('/', roomController.createRoom);
+router.get('/', controllerRoom.getRooms);
+router.post('/', controllerRoom.createRoom);
 
 module.exports = router;
