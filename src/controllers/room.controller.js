@@ -35,8 +35,9 @@ const createRoom = (req, res) => {
 const changeRoomName = (req, res) => {
   const { name } = req.body;
   const { id } = req.params;
+  const normalizeName = name?.trim();
 
-  if (!name || !name.trim()) {
+  if (!normalizeName) {
     res.status(400).send({ message: 'Room name is required' });
 
     return;
@@ -50,7 +51,7 @@ const changeRoomName = (req, res) => {
     return;
   }
 
-  const duplicateRoom = serviceRoom.findByName(name);
+  const duplicateRoom = serviceRoom.findByName(normalizeName);
 
   if (duplicateRoom) {
     res.status(409).send({ message: 'Room already exist' });
@@ -58,7 +59,7 @@ const changeRoomName = (req, res) => {
     return;
   }
 
-  const updatedRoom = serviceRoom.rename(name, id);
+  const updatedRoom = serviceRoom.rename(normalizeName, id);
 
   res.send(updatedRoom);
 };
