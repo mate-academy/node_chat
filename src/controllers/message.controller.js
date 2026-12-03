@@ -19,6 +19,43 @@ const getMessages = (req, res) => {
   res.send(messages);
 };
 
+const createMessage = (req, res) => {
+  const { roomId } = req.params;
+  const { author, text } = req.body;
+
+  const normalizeAuthor = author?.trim();
+  const normalizeText = text?.trim();
+
+  if (!normalizeText) {
+    res.status(400).send({ message: 'Please type your message' });
+
+    return;
+  }
+
+  if (!normalizeAuthor) {
+    res.status(400).send({ message: 'Author is required' });
+
+    return;
+  }
+
+  const room = serviceRoom.findById(roomId);
+
+  if (!room) {
+    res.status(404).send({ message: 'Room not found' });
+
+    return;
+  }
+
+  const newMessage = serviceMessage.create(
+    normalizeAuthor,
+    normalizeText,
+    roomId,
+  );
+
+  res.status(201).send(newMessage);
+};
+
 module.exports = {
   getMessages,
+  createMessage,
 };
