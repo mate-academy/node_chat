@@ -5,6 +5,7 @@ const cors = require('cors');
 const { WebSocketServer } = require('ws');
 const EventEmitter = require('node:events');
 const roomRouter = require('./routes/room.route');
+const messageRouter = require('./routes/message.route');
 
 require('dotenv').config();
 
@@ -15,6 +16,7 @@ app.use(cors());
 app.use(express.json());
 
 app.use('/rooms', roomRouter);
+app.use('/messages', messageRouter);
 
 app.listen(PORT, () => {
   // eslint-disable-next-line no-console
