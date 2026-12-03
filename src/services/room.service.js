@@ -4,9 +4,11 @@ const { randomUUID } = require('node:crypto');
 const { rooms } = require('../store');
 
 const findByRoomName = (name) => {
-  const room = rooms.find((roomId) => roomId.name === name);
+  return rooms.find((room) => room.name === name);
+};
 
-  return room;
+const findById = (id) => {
+  return rooms.find((room) => room.id === id);
 };
 
 const getAll = () => {
@@ -24,8 +26,18 @@ const create = (name) => {
   return newRoom;
 };
 
+const rename = (name, id) => {
+  const room = findById(id);
+
+  room.name = name;
+
+  return room;
+};
+
 module.exports = {
   getAll,
   create,
   findByRoomName,
+  findById,
+  rename,
 };
