@@ -22,7 +22,16 @@ const create = (author, text, roomId) => {
   return newMessage;
 };
 
+const remove = (roomId) => {
+  const newMessages = messages.filter((message) => {
+    return message.roomId !== roomId;
+  });
+
+  messages.splice(0, messages.length, ...newMessages);
+};
+
 module.exports = {
   getRoomIdMessages,
   create,
+  remove,
 };

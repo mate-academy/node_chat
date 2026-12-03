@@ -1,6 +1,7 @@
 'use strict';
 
 const serviceRoom = require('../services/room.service');
+const serviceMessage = require('../services/message.service');
 
 const getRooms = (req, res) => {
   const rooms = serviceRoom.getAll();
@@ -10,14 +11,15 @@ const getRooms = (req, res) => {
 
 const createRoom = (req, res) => {
   const { name } = req.body;
+  const normalizeName = name?.trim();
 
-  if (!name || !name.trim()) {
+  if (!normalizeName) {
     res.status(400).send({ message: 'Room name is required' });
 
     return;
   }
 
-  const room = serviceRoom.findByName(name);
+  const room = serviceRoom.findByName(normalizeName);
 
   if (room) {
     res.status(409).send({ message: 'Room already exist' });
@@ -25,7 +27,7 @@ const createRoom = (req, res) => {
     return;
   }
 
-  const newRoom = serviceRoom.create(name);
+  const newRoom = serviceRoom.create(normalizeName);
 
   res.status(201).send(newRoom);
 };
@@ -73,6 +75,7 @@ const deleteRoom = (req, res) => {
   }
 
   serviceRoom.remove(id);
+  serviceMessage.remove(id);
 
   res.sendStatus(204);
 };
