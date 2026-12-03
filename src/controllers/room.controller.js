@@ -17,7 +17,7 @@ const createRoom = (req, res) => {
     return;
   }
 
-  const room = serviceRoom.findByRoomName(name);
+  const room = serviceRoom.findByName(name);
 
   if (room) {
     res.status(409).send({ message: 'Room already exist' });
@@ -48,7 +48,7 @@ const changeRoomName = (req, res) => {
     return;
   }
 
-  const duplicateRoom = serviceRoom.findByRoomName(name);
+  const duplicateRoom = serviceRoom.findByName(name);
 
   if (duplicateRoom) {
     res.status(409).send({ message: 'Room already exist' });
@@ -61,8 +61,25 @@ const changeRoomName = (req, res) => {
   res.send(updatedRoom);
 };
 
+const deleteRoom = (req, res) => {
+  const { id } = req.params;
+
+  const roomId = serviceRoom.findById(id);
+
+  if (!roomId) {
+    res.status(404).send({ message: 'Room not found' });
+
+    return;
+  }
+
+  serviceRoom.remove(id);
+
+  res.sendStatus(204);
+};
+
 module.exports = {
   getRooms,
   createRoom,
   changeRoomName,
+  deleteRoom,
 };

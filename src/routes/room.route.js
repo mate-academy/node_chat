@@ -8,5 +8,6 @@ const router = express.Router();
 router.get('/', controllerRoom.getRooms);
 router.post('/', controllerRoom.createRoom);
 router.patch('/:id', controllerRoom.changeRoomName);
+router.delete('/:id', controllerRoom.deleteRoom);
 
 module.exports = router;
