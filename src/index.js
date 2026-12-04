@@ -30,9 +30,13 @@ wss.on('connection', (client) => {
   console.log('A new client connected');
 
   client.on('message', (message) => {
-    const { roomId } = JSON.parse(message);
+    try {
+      const { roomId } = JSON.parse(message);
 
-    client.roomId = roomId;
+      client.roomId = roomId;
+    } catch {
+      client.send(JSON.stringify({ error: 'Invalid message format' }));
+    }
   });
 });
 
