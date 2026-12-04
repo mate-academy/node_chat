@@ -18,7 +18,14 @@ app.use(express.json());
 app.use('/rooms', roomRouter);
 app.use('/messages', messageRouter);
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   // eslint-disable-next-line no-console
   console.log(`Server is running on http://localhost:${PORT}`);
+});
+
+const wss = new WebSocketServer({ server });
+
+wss.on('connection', (ws) => {
+  // eslint-disable-next-line no-console
+  console.log('Client connected');
 });
