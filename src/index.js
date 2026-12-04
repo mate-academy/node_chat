@@ -27,5 +27,10 @@ const wss = new WebSocketServer({ server });
 
 wss.on('connection', (ws) => {
   // eslint-disable-next-line no-console
-  console.log('Client connected');
+  console.log('A new client connected');
+
+  ws.on('message', (data) => {
+    // eslint-disable-next-line no-console
+    console.log(data.toString('utf-8'));
+  });
 });
