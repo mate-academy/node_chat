@@ -2,6 +2,7 @@
 
 const serviceMessage = require('../services/message.service');
 const serviceRoom = require('../services/room.service');
+const emitter = require('../emitter');
 
 const getMessages = (req, res) => {
   const { roomId } = req.params;
@@ -51,6 +52,8 @@ const createMessage = (req, res) => {
     normalizeText,
     roomId,
   );
+
+  emitter.emit('newMessage', newMessage);
 
   res.status(201).send(newMessage);
 };

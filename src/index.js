@@ -3,9 +3,9 @@
 const express = require('express');
 const cors = require('cors');
 const { WebSocketServer } = require('ws');
-const EventEmitter = require('node:events');
 const roomRouter = require('./routes/room.route');
 const messageRouter = require('./routes/message.route');
+const emitter = require('./emitter');
 
 require('dotenv').config();
 
@@ -25,12 +25,21 @@ const server = app.listen(PORT, () => {
 
 const wss = new WebSocketServer({ server });
 
-wss.on('connection', (ws) => {
+wss.on('connection', (client) => {
   // eslint-disable-next-line no-console
   console.log('A new client connected');
 
-  ws.on('message', (data) => {
-    // eslint-disable-next-line no-console
-    console.log(data.toString('utf-8'));
+  client.on('message', (message) => {
+    const { roomId } = JSON.parse(message);
+
+    client.roomId = roomId;
   });
+});
+
+emitter.on('newMessage', (message) => {
+  for (const client of wss.clients) {
+    if (client.roomId === message.roomId) {
+      client.send(JSON.stringify(message));
+    }
+  }
 });
