@@ -3,6 +3,7 @@
 const express = require('express');
 const cors = require('cors');
 const { WebSocketServer } = require('ws');
+const userRouter = require('./routes/user.route');
 const roomRouter = require('./routes/room.route');
 const messageRouter = require('./routes/message.route');
 const emitter = require('./emitter');
@@ -15,6 +16,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+app.use('/users', userRouter);
 app.use('/rooms', roomRouter);
 app.use('/messages', messageRouter);
 
