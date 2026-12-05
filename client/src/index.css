@@ -1,0 +1,13 @@
+:root {
+  --color-bg-page: #2c2c2a;
+  --color-text: #f1efe8;
+}
+
+html,
+body {
+  background-color: var(--color-bg-page);
+}
+
+body {
+  color: var(--color-text);
+}

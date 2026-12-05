@@ -21,14 +21,42 @@ export const UserNameForm: React.FC<Props> = ({ onSubmit }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div>
-        <input
-          type="text"
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-        />
+    <section className="hero is-fullheight">
+      <div className="hero-body">
+        <div className="container">
+          <div className="columns is-centered">
+            <div className="column is-4">
+              <form className="box" onSubmit={handleSubmit}>
+                <h1 className="title has-text-centered">Chat App</h1>
+
+                <div className="field">
+                  <label className="label" htmlFor="name">
+                    Name
+                  </label>
+                  <div className="control">
+                    <input
+                      autoFocus
+                      id="name"
+                      className="input"
+                      type="text"
+                      placeholder="Your name"
+                      value={name}
+                      onChange={(event) => setName(event.target.value)}
+                    />
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  className="button is-fullwidth is-warning"
+                >
+                  Continue
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
       </div>
-    </form>
+    </section>
   );
 };
