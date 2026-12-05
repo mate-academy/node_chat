@@ -11,3 +11,7 @@ body {
 body {
   color: var(--color-text);
 }
+
+.chat .columns {
+  height: 80vh;
+}
