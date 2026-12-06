@@ -5,9 +5,17 @@ type Props = {
   userName: string;
   rooms: Room[];
   error: string;
+  selectedRoomId: string | null;
+  setSelectedRoomId: (id: string) => void;
 };
 
-export const Sidebar: React.FC<Props> = ({ userName, rooms, error }) => {
+export const Sidebar: React.FC<Props> = ({
+  userName,
+  rooms,
+  error,
+  selectedRoomId,
+  setSelectedRoomId,
+}) => {
   return (
     <div className="menu">
       <p className="title is-5">Hello, {userName} 👋</p>
@@ -17,7 +25,12 @@ export const Sidebar: React.FC<Props> = ({ userName, rooms, error }) => {
       <ul className="menu-list">
         {rooms.map((room) => (
           <li key={room.id}>
-            <a># {room.name}</a>
+            <a
+              onClick={() => setSelectedRoomId(room.id)}
+              className={room.id === selectedRoomId ? 'is-active' : ''}
+            >
+              # {room.name}
+            </a>
           </li>
         ))}
       </ul>

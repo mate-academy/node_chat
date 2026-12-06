@@ -12,6 +12,7 @@ type Props = {
 export const Chat: React.FC<Props> = ({ userName }) => {
   const [rooms, setRooms] = useState<Room[]>([]);
   const [error, setError] = useState('');
+  const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
 
   useEffect(() => {
     const loadRooms = async () => {
@@ -33,9 +34,16 @@ export const Chat: React.FC<Props> = ({ userName }) => {
           <div className="box chat">
             <div className="columns">
               <aside className="column is-3 has-background-dark">
-                <Sidebar userName={userName} rooms={rooms} error={error} />
+                <Sidebar
+                  userName={userName}
+                  rooms={rooms}
+                  error={error}
+                  setSelectedRoomId={setSelectedRoomId}
+                  selectedRoomId={selectedRoomId}
+                />
               </aside>
               <main className="column">
+                {selectedRoomId}
                 <RoomView />
               </main>
             </div>
