@@ -1,14 +1,58 @@
-import type React from "react";
-import type { Room } from "../../../types/Room";
+import type React from 'react';
+import type { Room } from '../../../types/Room';
+import { useEffect, useState } from 'react';
+import type { Message } from '../../../types/Message';
+import { apiMessages } from '../../../api/message';
 
 type Props = {
   selectedRoom: Room;
 };
 
 export const RoomView: React.FC<Props> = ({ selectedRoom }) => {
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    const loadMessages = async () => {
+      try {
+        const { data } = await apiMessages.getMessages(selectedRoom.id);
+        setMessages(data);
+      } catch {
+        setError(`Couldn't load messages`);
+      }
+    };
+
+    loadMessages();
+  }, [selectedRoom.id]);
+
   return (
     <div>
       <h2 className="title is-4"># {selectedRoom.name}</h2>
+
+      {error && <p className="help is-danger">{error}</p>}
+
+      {!error && messages.length === 0 && (
+        <p className="has-text-grey has-text-centered">
+          No messages yet. Say hi! 👋
+        </p>
+      )}
+
+      <div className="messages">
+        {messages.map((message) => (
+          <div key={message.id} className="box mb-3">
+            <p>
+              <span className="has-text-weight-bold">{message.author}</span>{' '}
+              <span className="is-size-7 has-text-grey">
+                {new Date(message.date).toLocaleTimeString([], {
+                  hour: '2-digit',
+                  minute: '2-digit',
+                })}
+              </span>
+            </p>
+            <p>{message.text}</p>
+          </div>
+        ))}
+      </div>
     </div>
   );
 };
