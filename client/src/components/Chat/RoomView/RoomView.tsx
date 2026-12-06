@@ -3,14 +3,20 @@ import type { Room } from '../../../types/Room';
 import { useEffect, useState } from 'react';
 import type { Message } from '../../../types/Message';
 import { apiMessages } from '../../../api/message';
+import { MessageForm } from '../MessageForm';
 
 type Props = {
   selectedRoom: Room;
+  author: string;
 };
 
-export const RoomView: React.FC<Props> = ({ selectedRoom }) => {
+export const RoomView: React.FC<Props> = ({ selectedRoom, author }) => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [error, setError] = useState('');
+
+  const addMessage = (newMessage: Message) => {
+    setMessages((prev) => [...prev, newMessage]);
+  };
 
   useEffect(() => {
     const loadMessages = async () => {
@@ -26,7 +32,7 @@ export const RoomView: React.FC<Props> = ({ selectedRoom }) => {
   }, [selectedRoom.id]);
 
   return (
-    <div>
+    <div className="room-view">
       <h2 className="title is-4"># {selectedRoom.name}</h2>
 
       {error && <p className="help is-danger">{error}</p>}
@@ -53,6 +59,11 @@ export const RoomView: React.FC<Props> = ({ selectedRoom }) => {
           </div>
         ))}
       </div>
+      <MessageForm
+        author={author}
+        roomId={selectedRoom.id}
+        onSend={addMessage}
+      />
     </div>
   );
 };

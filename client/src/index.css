@@ -12,6 +12,22 @@ body {
   color: var(--color-text);
 }
 
-.chat .columns {
+.chat {
   height: 80vh;
+}
+
+.chat .columns {
+  height: 100%;
+}
+
+.room-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
 }
