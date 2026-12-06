@@ -1,4 +1,4 @@
 export type Room = {
- id: string;
- name: string;
+  id: string;
+  name: string;
 };

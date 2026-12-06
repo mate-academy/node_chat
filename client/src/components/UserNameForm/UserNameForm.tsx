@@ -1,5 +1,6 @@
 import type React from 'react';
 import { useState } from 'react';
+import { createUser } from '../../api/users';
 
 type Props = {
   onSubmit: (user: string) => void;
@@ -7,8 +8,9 @@ type Props = {
 
 export const UserNameForm: React.FC<Props> = ({ onSubmit }) => {
   const [name, setName] = useState('');
+  const [error, setError] = useState('');
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     const normalizeName = name.trim();
@@ -17,7 +19,12 @@ export const UserNameForm: React.FC<Props> = ({ onSubmit }) => {
       return;
     }
 
-    onSubmit(normalizeName);
+    try {
+      const { data } = await createUser(normalizeName);
+      onSubmit(data.name);
+    } catch {
+      setError('Something went wrong. Try again.');
+    }
   };
 
   return (
@@ -43,6 +50,7 @@ export const UserNameForm: React.FC<Props> = ({ onSubmit }) => {
                       value={name}
                       onChange={(event) => setName(event.target.value)}
                     />
+                    {error && <p className="help is-danger">{error}</p>}
                   </div>
                 </div>
 
