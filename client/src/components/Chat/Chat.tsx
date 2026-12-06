@@ -1,12 +1,31 @@
 import type React from 'react';
 import { Sidebar } from './Sidebar';
 import { RoomView } from './RoomView';
+import { useEffect, useState } from 'react';
+import type { Room } from '../../types/Room';
+import { apiRooms } from '../../api/rooms';
 
 type Props = {
   userName: string;
 };
 
 export const Chat: React.FC<Props> = ({ userName }) => {
+  const [rooms, setRooms] = useState<Room[]>([]);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    const loadRooms = async () => {
+      try {
+        const { data } = await apiRooms.getRooms();
+        setRooms(data);
+      } catch {
+        setError(`Couldn't load rooms`);
+      }
+    };
+
+    loadRooms();
+  }, []);
+
   return (
     <section className="hero is-fullheight">
       <div className="hero-body">
@@ -14,7 +33,7 @@ export const Chat: React.FC<Props> = ({ userName }) => {
           <div className="box chat">
             <div className="columns">
               <aside className="column is-3 has-background-dark">
-                <Sidebar userName={userName} />
+                <Sidebar userName={userName} rooms={rooms} error={error} />
               </aside>
               <main className="column">
                 <RoomView />

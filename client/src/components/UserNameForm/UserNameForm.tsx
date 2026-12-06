@@ -1,6 +1,6 @@
 import type React from 'react';
 import { useState } from 'react';
-import { createUser } from '../../api/users';
+import { apiUsers } from '../../api/users';
 
 type Props = {
   onSubmit: (user: string) => void;
@@ -20,7 +20,7 @@ export const UserNameForm: React.FC<Props> = ({ onSubmit }) => {
     }
 
     try {
-      const { data } = await createUser(normalizeName);
+      const { data } = await apiUsers.createUser(normalizeName);
       onSubmit(data.name);
     } catch {
       setError('Something went wrong. Try again.');
