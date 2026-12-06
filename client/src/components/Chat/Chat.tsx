@@ -14,6 +14,8 @@ export const Chat: React.FC<Props> = ({ userName }) => {
   const [error, setError] = useState('');
   const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
 
+  const selectedRoom = rooms.find((room) => room.id === selectedRoomId);
+
   useEffect(() => {
     const loadRooms = async () => {
       try {
@@ -43,8 +45,13 @@ export const Chat: React.FC<Props> = ({ userName }) => {
                 />
               </aside>
               <main className="column">
-                {selectedRoomId}
-                <RoomView />
+                {selectedRoom ? (
+                  <RoomView selectedRoom={selectedRoom} />
+                ) : (
+                  <p className="has-text-grey has-text-centered">
+                    Select a room to start chatting
+                  </p>
+                )}
               </main>
             </div>
           </div>
