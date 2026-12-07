@@ -30,4 +30,18 @@ body {
   flex: 1;
   overflow-y: auto;
   min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+@media (max-width: 768px) {
+  .chat .columns {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .chat main.column {
+    flex: 1;
+    min-height: 0;
+  }
 }

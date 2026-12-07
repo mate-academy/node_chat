@@ -15,6 +15,9 @@ export const Chat: React.FC<Props> = ({ userName }) => {
   const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
 
   const selectedRoom = rooms.find((room) => room.id === selectedRoomId);
+  const addRoom = (newRoom: Room) => {
+    setRooms((prevRooms) => [...prevRooms, newRoom]);
+  };
 
   useEffect(() => {
     const loadRooms = async () => {
@@ -42,6 +45,7 @@ export const Chat: React.FC<Props> = ({ userName }) => {
                   error={error}
                   setSelectedRoomId={setSelectedRoomId}
                   selectedRoomId={selectedRoomId}
+                  onAddRoom={addRoom}
                 />
               </aside>
               <main className="column">

@@ -1,5 +1,6 @@
 import type React from 'react';
 import type { Room } from '../../../types/Room';
+import { RoomForm } from '../RoomForm';
 
 type Props = {
   userName: string;
@@ -7,6 +8,7 @@ type Props = {
   error: string;
   selectedRoomId: string | null;
   setSelectedRoomId: (id: string) => void;
+  onAddRoom: (newRoom: Room) => void
 };
 
 export const Sidebar: React.FC<Props> = ({
@@ -14,6 +16,7 @@ export const Sidebar: React.FC<Props> = ({
   rooms,
   error,
   selectedRoomId,
+  onAddRoom,
   setSelectedRoomId,
 }) => {
   return (
@@ -35,6 +38,7 @@ export const Sidebar: React.FC<Props> = ({
         ))}
       </ul>
       {error && <p className="help is-danger">{error}</p>}
+      <RoomForm onAddRoom={onAddRoom}/>
     </div>
   );
 };
