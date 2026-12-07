@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import type { Message } from '../../../types/Message';
 import { apiMessages } from '../../../api/message';
 import { MessageForm } from '../MessageForm';
+import { WS_URL } from '../../../api/axios';
 
 type Props = {
   selectedRoom: Room;
@@ -15,7 +16,11 @@ export const RoomView: React.FC<Props> = ({ selectedRoom, author }) => {
   const [error, setError] = useState('');
 
   const addMessage = (newMessage: Message) => {
-    setMessages((prev) => [...prev, newMessage]);
+    setMessages((prev) => {
+      return prev.some((mes) => mes.id === newMessage.id)
+        ? prev
+        : [...prev, newMessage];
+    });
   };
 
   useEffect(() => {
@@ -29,6 +34,22 @@ export const RoomView: React.FC<Props> = ({ selectedRoom, author }) => {
     };
 
     loadMessages();
+  }, [selectedRoom.id]);
+
+  useEffect(() => {
+    const socket = new WebSocket(WS_URL);
+
+    socket.addEventListener('open', () => {
+      socket.send(JSON.stringify({ roomId: selectedRoom.id }));
+    });
+
+    socket.addEventListener('message', (event) => {
+      const newMessage = JSON.parse(event.data);
+
+      addMessage(newMessage);
+    });
+
+    return () => socket.close();
   }, [selectedRoom.id]);
 
   return (
