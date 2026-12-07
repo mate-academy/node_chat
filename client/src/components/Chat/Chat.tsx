@@ -19,6 +19,20 @@ export const Chat: React.FC<Props> = ({ userName }) => {
     setRooms((prevRooms) => [...prevRooms, newRoom]);
   };
 
+  const deleteRoom = async(id: string) => {
+    try{
+      await apiRooms.remove(id);
+      setRooms((prev) => prev.filter((room) => room.id !== id));
+      setError('');
+
+      if (selectedRoomId === id) {
+        setSelectedRoomId(null);
+      }
+    }catch{
+      setError('Room is not delete, please try again');
+    }
+  };
+
   useEffect(() => {
     const loadRooms = async () => {
       try {
@@ -46,6 +60,7 @@ export const Chat: React.FC<Props> = ({ userName }) => {
                   setSelectedRoomId={setSelectedRoomId}
                   selectedRoomId={selectedRoomId}
                   onAddRoom={addRoom}
+                  deleteRoom={deleteRoom}
                 />
               </aside>
               <main className="column">
