@@ -25,7 +25,7 @@ export const Sidebar: React.FC<Props> = ({
   onRenameRoom,
 }) => {
   const [editingRoomId, setEditingRoomId] = useState('');
-  const [nameRoom, setNameRoom] =useState('');
+  const [nameRoom, setNameRoom] = useState('');
 
   const handleSendNewNameRoom = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -33,7 +33,7 @@ export const Sidebar: React.FC<Props> = ({
     onRenameRoom(editingRoomId, nameRoom);
     setNameRoom('');
     setEditingRoomId('');
-  }
+  };
 
   const startEditing = (room: Room) => {
     setEditingRoomId(room.id);

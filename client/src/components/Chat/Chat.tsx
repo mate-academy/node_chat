@@ -32,7 +32,7 @@ export const Chat: React.FC<Props> = ({ userName }) => {
       const { data } = await apiRooms.rename(id, normalizeName);
       setRooms((prev) =>
         prev.map((room) => {
-          return room.id === id ? {...room, name: data.name} : room;
+          return room.id === id ? { ...room, name: data.name } : room;
         }),
       );
 
@@ -43,6 +43,12 @@ export const Chat: React.FC<Props> = ({ userName }) => {
   };
 
   const deleteRoom = async (id: string) => {
+    const isConfirmed = window.confirm('Delete this room?');
+
+    if (!isConfirmed) {
+      return;
+    }
+
     try {
       await apiRooms.remove(id);
       setRooms((prev) => prev.filter((room) => room.id !== id));
@@ -52,7 +58,7 @@ export const Chat: React.FC<Props> = ({ userName }) => {
         setSelectedRoomId(null);
       }
     } catch {
-      setError('Room is not delete, please try again');
+      setError(`Couldn't delete room`);
     }
   };
 

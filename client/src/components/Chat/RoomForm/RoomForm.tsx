@@ -1,9 +1,9 @@
-import React, { useState } from "react";
-import { apiRooms } from "../../../api/rooms";
-import type { Room } from "../../../types/Room";
+import React, { useState } from 'react';
+import { apiRooms } from '../../../api/rooms';
+import type { Room } from '../../../types/Room';
 
 type Props = {
-  onAddRoom: (newRoom:Room) => void;
+  onAddRoom: (newRoom: Room) => void;
 };
 
 export const RoomForm: React.FC<Props> = ({ onAddRoom }) => {
@@ -21,14 +21,13 @@ export const RoomForm: React.FC<Props> = ({ onAddRoom }) => {
       return;
     }
 
-    try{
+    try {
       const { data } = await apiRooms.create(normalizeNameRoom);
 
       onAddRoom(data);
       setNameRoom('');
       setError('');
-
-    }catch{
+    } catch {
       setError(`Couldn't create room`);
     }
   };
