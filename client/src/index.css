@@ -1,0 +1,47 @@
+:root {
+  --color-bg-page: #2c2c2a;
+  --color-text: #f1efe8;
+}
+
+html,
+body {
+  background-color: var(--color-bg-page);
+}
+
+body {
+  color: var(--color-text);
+}
+
+.chat {
+  height: 80vh;
+}
+
+.chat .columns {
+  height: 100%;
+}
+
+.room-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+@media (max-width: 768px) {
+  .chat .columns {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .chat main.column {
+    flex: 1;
+    min-height: 0;
+  }
+}
