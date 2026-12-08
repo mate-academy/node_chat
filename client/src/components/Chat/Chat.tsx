@@ -81,7 +81,7 @@ export const Chat: React.FC<Props> = ({ userName }) => {
         <div className="container">
           <div className="box chat">
             <div className="columns">
-              <aside className="column is-3 has-background-dark">
+              <aside className="column is-4-tablet is-3-desktop has-background-dark">
                 <Sidebar
                   userName={userName}
                   rooms={rooms}
