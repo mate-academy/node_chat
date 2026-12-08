@@ -95,7 +95,11 @@ export const Chat: React.FC<Props> = ({ userName }) => {
               </aside>
               <main className="column">
                 {selectedRoom ? (
-                  <RoomView selectedRoom={selectedRoom} author={userName} />
+                  <RoomView
+                  selectedRoom={selectedRoom}
+                  author={userName}
+                  key={selectedRoom.id}
+                />
                 ) : (
                   <p className="has-text-grey has-text-centered">
                     Select a room to start chatting

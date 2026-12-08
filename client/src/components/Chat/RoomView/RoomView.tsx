@@ -24,16 +24,31 @@ export const RoomView: React.FC<Props> = ({ selectedRoom, author }) => {
   };
 
   useEffect(() => {
+    let isActive = true;
+
     const loadMessages = async () => {
       try {
         const { data } = await apiMessages.getMessages(selectedRoom.id);
-        setMessages((prev) => [...data, ...prev]);
+
+        if (!isActive) {
+          return;
+        }
+
+        setMessages((prev) => [
+          ...data,
+          ...prev.filter((msg) => !data.some((h) => h.id === msg.id)),
+        ]);
       } catch {
-        setError(`Couldn't load messages`);
+        if (isActive) {
+          setError(`Couldn't load messages`);
+        }
       }
     };
 
     loadMessages();
+    return () => {
+      isActive = false;
+    };
   }, [selectedRoom.id]);
 
   useEffect(() => {
