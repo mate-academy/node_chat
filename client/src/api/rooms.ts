@@ -13,8 +13,13 @@ const remove = (id: string) => {
   return api.delete(`/rooms/${id}`);
 };
 
+const rename = (id: string, name: string) => {
+  return api.patch<Room>(`/rooms/${id}`, { name });
+};
+
 export const apiRooms = {
   getRooms,
   create,
   remove,
+  rename,
 };

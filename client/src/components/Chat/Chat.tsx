@@ -19,8 +19,31 @@ export const Chat: React.FC<Props> = ({ userName }) => {
     setRooms((prevRooms) => [...prevRooms, newRoom]);
   };
 
-  const deleteRoom = async(id: string) => {
-    try{
+  const renameRoom = async (id: string, name: string) => {
+    const normalizeName = name.trim();
+
+    if (!normalizeName) {
+      setError('Room name is required');
+
+      return;
+    }
+
+    try {
+      const { data } = await apiRooms.rename(id, normalizeName);
+      setRooms((prev) =>
+        prev.map((room) => {
+          return room.id === id ? {...room, name: data.name} : room;
+        }),
+      );
+
+      setError('');
+    } catch {
+      setError(`Couldn't rename room`);
+    }
+  };
+
+  const deleteRoom = async (id: string) => {
+    try {
       await apiRooms.remove(id);
       setRooms((prev) => prev.filter((room) => room.id !== id));
       setError('');
@@ -28,7 +51,7 @@ export const Chat: React.FC<Props> = ({ userName }) => {
       if (selectedRoomId === id) {
         setSelectedRoomId(null);
       }
-    }catch{
+    } catch {
       setError('Room is not delete, please try again');
     }
   };
@@ -57,10 +80,11 @@ export const Chat: React.FC<Props> = ({ userName }) => {
                   userName={userName}
                   rooms={rooms}
                   error={error}
-                  setSelectedRoomId={setSelectedRoomId}
+                  onSelectRoom={setSelectedRoomId}
                   selectedRoomId={selectedRoomId}
                   onAddRoom={addRoom}
-                  deleteRoom={deleteRoom}
+                  onDeleteRoom={deleteRoom}
+                  onRenameRoom={renameRoom}
                 />
               </aside>
               <main className="column">
