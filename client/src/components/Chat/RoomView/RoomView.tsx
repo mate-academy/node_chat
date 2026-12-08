@@ -27,7 +27,7 @@ export const RoomView: React.FC<Props> = ({ selectedRoom, author }) => {
     const loadMessages = async () => {
       try {
         const { data } = await apiMessages.getMessages(selectedRoom.id);
-        setMessages(data);
+        setMessages((prev) => [...data, ...prev]);
       } catch {
         setError(`Couldn't load messages`);
       }
