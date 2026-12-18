@@ -2,8 +2,6 @@
 
 const { randomUUID } = require('crypto');
 
-const MAX_MESSAGES_PER_ROOM = 500;
-
 const rooms = new Map();
 
 function toPublicRoom(room) {
@@ -57,10 +55,6 @@ function addMessage(roomId, author, text) {
   };
 
   room.messages.push(message);
-
-  if (room.messages.length > MAX_MESSAGES_PER_ROOM) {
-    room.messages.shift();
-  }
 
   return message;
 }
