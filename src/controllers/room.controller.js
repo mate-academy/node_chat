@@ -53,7 +53,7 @@ const changeRoomName = (req, res) => {
 
   const duplicateRoom = serviceRoom.findByName(normalizeName);
 
-  if (duplicateRoom) {
+  if (duplicateRoom && duplicateRoom.id !== room.id) {
     res.status(409).send({ message: 'Room already exists' });
 
     return;
