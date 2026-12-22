@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <section class="login" id="login" hidden>
+      <form class="login__form" id="login-form">
+        <h1 class="login__title">Chat</h1>
+        <label class="field">
+          <span class="field__label">Your name</span>
+          <input
+            class="field__input"
+            id="login-name"
+            name="username"
+            maxlength="30"
+            autocomplete="nickname"
+            required
+          />
+        </label>
+        <button class="button" type="submit">Enter</button>
+      </form>
+    </section>
+
+    <div class="chat" id="chat" hidden>
+      <aside class="sidebar">
+        <div class="sidebar__user">
+          <span>Signed in as <b id="current-user"></b></span>
+          <button class="link-button" id="logout" type="button">
+            Change name
+          </button>
+        </div>
+
+        <h2 class="sidebar__title">Rooms</h2>
+        <ul class="rooms" id="rooms"></ul>
+
+        <form class="room-form" id="room-form">
+          <input
+            class="field__input"
+            name="name"
+            maxlength="40"
+            placeholder="New room"
+            required
+          />
+          <button class="button" type="submit">Create</button>
+        </form>
+      </aside>
+
+      <main class="room">
+        <header class="room__header">
+          <h2 class="room__title" id="room-title"></h2>
+          <span class="room__status" id="status"></span>
+        </header>
+
+        <ul class="messages" id="messages"></ul>
+
+        <form class="message-form" id="message-form">
+          <input
+            class="field__input"
+            name="text"
+            maxlength="1000"
+            placeholder="Write a message"
+            autocomplete="off"
+            required
+          />
+          <button class="button" type="submit">Send</button>
+        </form>
+      </main>
+    </div>
+
+    <p class="toast" id="toast" hidden></p>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
