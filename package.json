@@ -12,7 +12,6 @@
     "format": "prettier --ignore-path .prettierignore --write './src/**/*.{js,ts}'",
     "test:only": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand",
     "update": "mate-scripts update",
-    "postinstall": "npm run update",
     "test": "npm run lint && npm run test:only",
     "db:sync": "node src/dbSync.js"
   },
